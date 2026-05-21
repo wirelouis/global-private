@@ -1,0 +1,26 @@
+plugins {
+    id 'base'
+}
+
+def pnpmCommand = System.getProperty('os.name').toLowerCase().contains('windows') ? 'pnpm.cmd' : 'pnpm'
+
+tasks.register('pnpmInstall', Exec) {
+    group = 'build'
+    commandLine pnpmCommand, 'install'
+    inputs.file(layout.projectDirectory.file('package.json'))
+    outputs.dir(layout.projectDirectory.dir('node_modules'))
+}
+
+tasks.register('buildFrontend', Exec) {
+    group = 'build'
+    commandLine pnpmCommand, 'build'
+    dependsOn tasks.named('pnpmInstall')
+    inputs.dir(layout.projectDirectory.dir('src'))
+    inputs.file(layout.projectDirectory.file('package.json'))
+    inputs.file(layout.projectDirectory.file('vite.config.ts'))
+    outputs.dir(layout.buildDirectory.dir('dist'))
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('buildFrontend')
+}

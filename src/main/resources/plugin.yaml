@@ -1,0 +1,20 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: global-private
+spec:
+  enabled: true
+  version: 1.0.9
+  requires: ">=2.0.0"
+  author:
+    name: FrostLeaf
+  logo: logo.png
+  displayName: "全局私密"
+  description: "全局私密访问控制：未登录访问任意页面自动跳转登录页，登录后回到原始访问页，支持账号白名单，仅允许指定用户访问。"
+  homepage: "https://github.com/Frost-leafleaf/global-private"
+  issues: "https://github.com/Frost-leafleaf/global-private/issues"
+  settingName: global-private-settings
+  configMapName: global-private-configmap
+  license:
+    - name: "GPL-3.0"
+      url: "https://www.gnu.org/licenses/gpl-3.0.en.html"

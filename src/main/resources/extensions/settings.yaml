@@ -1,0 +1,30 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: global-private-settings
+spec:
+  forms:
+    - group: basic
+      label: 全局私密
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          label: 启用插件
+          value: true
+        - $formkit: switch
+          name: whitelistEnabled
+          label: 启用账号白名单
+          value: false
+        - $formkit: list
+          name: allowedUsernames
+          label: 允许访问的账号名
+          value:
+            - admin
+          addLabel: 添加账号
+          min: 0
+          max: 20
+          itemType: string
+          children:
+            - $formkit: text
+              index: "$index"
+              validation: required
