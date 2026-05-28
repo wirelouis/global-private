@@ -29,4 +29,4 @@ The uploadable plugin JAR is generated in `build/libs`.
 - 作者：FrostLeaf
 - 主页：https://github.com/Frost-leafleaf/global-private
 - 问题反馈：https://github.com/Frost-leafleaf/global-private/issues
-- 邮箱：3366207547@163.com
+- 邮箱：3366207547@QQ.com
