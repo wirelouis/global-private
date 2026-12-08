@@ -78,8 +78,8 @@ public class PrivateLoginGuardWebFilter implements AfterSecurityWebFilter {
     private boolean isAuthenticated(Authentication authentication) {
         return authentication.isAuthenticated()
             && !(authentication instanceof AnonymousAuthenticationToken)
-            && !"anonymousUser".equalsIgnoreCase(authentication.getName())
-            && authentication.getAuthorities().stream().noneMatch(a -> "ROLE_anonymous".equals(a.getAuthority()));
+            // Halo adds ROLE_anonymous to every authenticated user as well.
+            && !"anonymousUser".equalsIgnoreCase(authentication.getName());
     }
 
     private boolean isSuperAdmin(Authentication authentication) {

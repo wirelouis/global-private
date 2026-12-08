@@ -130,13 +130,41 @@ class PrivateLoginGuardPluginTest {
             var exchange = MockServerWebExchange.from(MockServerHttpRequest.get("/posts/private").build());
             var reached = new AtomicBoolean();
             var auth = new UsernamePasswordAuthenticationToken(username, "n/a",
-                AuthorityUtils.createAuthorityList(username.equals("owner") ? "ROLE_super-role" : "ROLE_authenticated"));
+                AuthorityUtils.createAuthorityList("ROLE_anonymous", "ROLE_authenticated",
+                    username.equals("owner") ? "ROLE_super-role" : "ROLE_test"));
             verify(exchange, reached, auth);
             assertThat(reached.get()).isEqualTo(!username.equals("bob"));
             if (username.equals("bob")) {
                 assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
             }
         }
+    }
+
+    @Test
+    void haloNativeAuthenticatedUsersCanOpenHomeAndUserCenter() {
+        when(settingFetcher.get("basic")).thenReturn(Mono.just(JSON.objectNode()));
+        var auth = new UsernamePasswordAuthenticationToken("alice", "n/a",
+            AuthorityUtils.createAuthorityList("ROLE_authenticated", "ROLE_anonymous"));
+        for (String path : List.of("/", "/uc", "/console", "/posts/private",
+            "/apis/api.content.halo.run/v1alpha1/posts", "/upload/photo.png")) {
+            var exchange = MockServerWebExchange.from(MockServerHttpRequest.get(path).build());
+            var reached = new AtomicBoolean();
+            verify(exchange, reached, auth);
+            assertThat(reached.get()).as(path).isTrue();
+            assertThat(exchange.getResponse().getHeaders().getLocation()).isNull();
+        }
+    }
+
+    @Test
+    void haloAnonymousPrincipalStillCannotReadContent() {
+        when(settingFetcher.get("basic")).thenReturn(Mono.just(JSON.objectNode()));
+        var auth = new UsernamePasswordAuthenticationToken("anonymousUser", "n/a",
+            AuthorityUtils.createAuthorityList("ROLE_anonymous"));
+        var exchange = MockServerWebExchange.from(MockServerHttpRequest.get("/").build());
+        var reached = new AtomicBoolean();
+        verify(exchange, reached, auth);
+        assertThat(reached.get()).isFalse();
+        assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.FOUND);
     }
 
     @Test
