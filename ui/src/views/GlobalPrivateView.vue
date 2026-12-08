@@ -7,7 +7,6 @@ import {
   VDescriptionItem,
   VPageHeader,
   VSpace,
-  VStatusDot,
   VTag
 } from "@halo-dev/components";
 
@@ -29,16 +28,15 @@ const settingsVisible = ref(false);
 
     <VCard>
       <div class="status-row">
-        <VStatusDot status="success" />
-        <span>插件启用后会拦截未登录访问。</span>
+        <span>请在插件设置中确认私密访问已开启，并使用无痕窗口验证。</span>
       </div>
 
       <VDescription>
         <VDescriptionItem label="访问规则">
-          未登录访问任意页面自动跳转到 /login，登录后回到原始访问页
+          未登录浏览页面时跳转登录，内容 API 和本地附件拒绝匿名访问。
         </VDescriptionItem>
         <VDescriptionItem label="白名单模式">
-          可在插件设置中开启，仅允许指定账号访问
+          可仅允许指定用户名访问；超级管理员保留恢复权限。
         </VDescriptionItem>
         <VDescriptionItem label="作者">
           FrostLeaf

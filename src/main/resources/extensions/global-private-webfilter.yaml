@@ -1,9 +1,0 @@
-apiVersion: plugin.halo.run/v1alpha1
-kind: ExtensionDefinition
-metadata:
-  name: global-private-webfilter
-spec:
-  className: com.codex.privateloginguard.PrivateLoginGuardWebFilter
-  extensionPointName: additional-webfilter
-  displayName: "全局私密 WebFilter"
-  description: "未登录页面请求跳转到 /login，并在登录后回到原始访问页。"
