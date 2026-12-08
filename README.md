@@ -1,32 +1,32 @@
 # 全局私密
 
-适用于 Halo 2.x 的全局私密访问控制插件。
+基于 FrostLeaf 的开源插件维护，适用于 Halo **2.23.0 及以上**（编译基线为 2.23.0）。无需专业版、外部认证服务或额外付费。
 
-## 功能
+## 使用
 
-- 未登录用户访问页面时自动跳转到 `/login`。
-- 已登录用户正常访问。
-- 可在插件设置中开启账号白名单，仅允许指定账号访问。
-- 自动放行登录页、登录接口、静态资源和控制台资源，避免重定向循环。
-- 控制台“工具”二级菜单提供插件入口。
+1. 在 GitHub Releases 下载 JAR。
+2. 在 Halo 控制台的插件页面上传安装包（旧版本直接升级），启用插件。
+3. 确认插件设置中的「启用私密访问」已打开。
+4. 如果仅允许指定账号，关闭 Halo 自助注册并开启白名单，填入用户名。超级管理员保留恢复权限。
+5. 用未登录的无痕窗口验证首页、文章、内容 API、RSS 及本地附件直链。
+
+## 访问规则
+
+- 未登录浏览普通页面时转入 Halo 原生登录页，使用 Halo 原生服务端请求缓存回到原页面。
+- 匿名访问内容 API、媒体附件和其他非页面资源返回 401，或由 Halo 原生安全规则先行拒绝。
+- 白名单外的已登录账号返回 403；超级管理员保留访问与恢复权限。
+- 保留 Halo 原生认证、双重验证、密码重置、初始化及必要健康检查入口。
+- 对经过本插件保护的响应设置 private, no-store，避免共享缓存保存私人内容。
+- 设置缺失或部分缺失时默认开启保护；允许显式关闭。
+
+## 安全边界
+
+插件使用 Halo 的 AfterSecurityWebFilter 扩展接口。Halo 核心对主题、插件和控制台静态资源等路径可能在安全链之外直接提供服务；请不要把私人内容放入公开主题/插件静态目录。外部对象存储、CDN 历史缓存、可直接访问的存储桶或其他服务不经过 Halo，无法由插件保护。应关闭反代对私人内容的强制缓存，并清除已有公开缓存。插件停止或卸载后保护也会消失。第三方认证插件的额外匿名接口可能需要兼容性调整。
 
 ## 构建
 
 ```bash
-./gradlew build
+./gradlew clean build
 ```
 
-On Windows:
-
-```powershell
-.\gradlew.bat build
-```
-
-The uploadable plugin JAR is generated in `build/libs`.
-
-## 作者与反馈
-
-- 作者：FrostLeaf
-- 主页：https://github.com/Frost-leafleaf/global-private
-- 问题反馈：https://github.com/Frost-leafleaf/global-private/issues
-- 邮箱：3366207547@QQ.com
+JAR 位于 `build/libs`。原作者：FrostLeaf；原项目：https://github.com/Frost-leafleaf/global-private 。许可证 GPL-3.0。
